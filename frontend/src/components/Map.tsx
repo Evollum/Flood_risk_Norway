@@ -11,7 +11,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
 });
 
-const Map = ({ locations }) => {
+const Map = ({ locations, onSelectLocation }) => {
   const getRiskColor = (riskLevel) => {
     switch (riskLevel) {
       case 'HIGH':
@@ -54,6 +54,9 @@ const Map = ({ locations }) => {
           <Marker
             position={[location.lat, location.lon]}
             icon={getMarkerIcon(location.risk_level)}
+            eventHandlers={{
+              click: () => onSelectLocation(location)
+            }}
           >
             <Popup className="risk-popup">
               <div className="popup-content">
@@ -61,10 +64,13 @@ const Map = ({ locations }) => {
                 <div className="risk-info">
                   <p><strong>Risk Level:</strong> {location.risk_emoji} {location.risk_level}</p>
                   <p><strong>Risk Score:</strong> {(location.risk_score * 100).toFixed(0)}%</p>
-                  <hr />
+                  <p><strong>Temperature:</strong> {location.temperature}°C</p>
                   <p><strong>Precipitation:</strong> {location.precipitation} mm</p>
                   <p><strong>Water Level:</strong> {location.water_level.toFixed(1)} m</p>
-                  <p><strong>Temperature:</strong> {location.temperature}°C</p>
+                  <hr />
+                  <p style={{ fontSize: '12px', marginTop: '8px' }}>
+                    <em>Click on map marker to see full details →</em>
+                  </p>
                 </div>
               </div>
             </Popup>
