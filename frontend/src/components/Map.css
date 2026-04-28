@@ -1,0 +1,42 @@
+.risk-popup .leaflet-popup-content {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.popup-content {
+  padding: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  min-width: 250px;
+}
+
+.popup-content h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.risk-info {
+  font-size: 13px;
+  color: #555;
+}
+
+.risk-info p {
+  margin: 5px 0;
+}
+
+.risk-info hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.custom-marker {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.custom-marker:hover {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
